@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntegrationStudio's - Soluções em TI, Refatoração e Green Tech.">
+    <title>IntegrationStudio's | Tech Solutions</title>
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#f48132',  /* Laranja da Marca */
+                            blue: '#48a8e2',    /* Azul Claro da Marca */
+
+                            /* ALTERADO: De Azul Escuro para Cinza Neutro/Preto */
+                            dark: '#171717',    /* Neutral 900 - Texto Principal (Preto Neutro) */
+                            gray: '#525252',    /* Neutral 600 - Texto Secundário (Cinza Neutro) */
+
+                            bg: '#ffffff',      /* Fundo Branco */
+                            light: '#f5f5f5'    /* Neutral 100 - Fundos Alternativos */
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(72, 168, 226, 0.15)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #171717;
+            /* Texto agora é preto neutro, sem tom azul */
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-concept {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .square-blue {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70px;
+            height: 70px;
+            border: 8px solid #48a8e2;
+            z-index: 1;
+            transform: rotate(45deg);
+        }
+
+        .square-orange {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70px;
+            height: 70px;
+            border: 8px solid #f48132;
+            z-index: 2;
+            transform: rotate(45deg);
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+    <header id="header" class="fixed w-full z-50 transition-all duration-300 glass-nav shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <a href="#" class="flex items-center gap-3">
+
+                        <img src="integration.png" alt="IntegrationStudio's" class="w-12 h-12">
+
+                        <div class="text-2xl font-bold tracking-tighter">
+                            <span class="text-brand-blue">Integration</span><span
+                                class="text-brand-orange">Studio's</span>
+                        </div>
+
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about"
+                        class="text-brand-gray hover:text-brand-blue transition-colors text-sm font-semibold uppercase tracking-wide">Quem
+                        Somos</a>
+                    <a href="#services"
+                        class="text-brand-gray hover:text-brand-blue transition-colors text-sm font-semibold uppercase tracking-wide">Soluções</a>
+                    <a href="#contact"
+                        class="text-brand-gray hover:text-brand-blue transition-colors text-sm font-semibold uppercase tracking-wide">Contato</a>
+                </nav>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-orange focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:text-brand-orange hover:bg-gray-50">Quem
+                    Somos</a>
+                <a href="#services"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:text-brand-orange hover:bg-gray-50">Soluções</a>
+                <a href="#contact"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:text-brand-orange hover:bg-gray-50">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-brand-bg">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-light to-transparent -z-10"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl -z-10 animate-pulse">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-orange/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full border border-brand-orange/20 bg-brand-orange/5">
+                <span class="text-brand-orange text-xs font-bold tracking-widest uppercase">Tech Solutions</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold text-brand-dark mb-6 leading-tight">
+                Codificando o <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-blue">Futuro
+                    Sustentável.</span>
+            </h1>
+
+            <p class="mt-4 text-xl text-brand-gray max-w-2xl mx-auto mb-10 font-normal">
+                Integração de sistemas complexos com Inteligência Artificial e Arquitetura <span
+                    class="text-brand-blue font-semibold">Clean & Green</span>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#services"
+                    class="group relative px-8 py-4 bg-brand-orange text-white rounded-full font-semibold shadow-soft transition-all hover:bg-orange-600 hover:scale-105">
+                    Nossas Soluções
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact"
+                    class="px-8 py-4 border border-gray-300 text-brand-dark rounded-full font-semibold hover:border-brand-blue hover:text-brand-blue hover:bg-brand-blue/5 transition-all">
+                    Fale Conosco
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-brand-gray/50">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <div>
+                    <h2 class="text-brand-blue font-bold tracking-widest uppercase text-sm mb-2">Sobre Nós</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">DNA de Inovação Profunda.
+                        <br>Impacto Limpo.
+                    </h3>
+
+                    <p class="text-brand-gray mb-6 leading-relaxed text-lg">
+                        Na <strong>IntegrationStudio's</strong>, atuamos na fronteira do desenvolvimento. Acreditamos
+                        que o código do futuro deve ser sustentável.
+                    </p>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div
+                                class="flex-shrink-0 h-6 w-6 rounded-full bg-brand-orange/10 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-check text-brand-orange text-xs"></i>
+                            </div>
+                            <span class="ml-3 text-brand-dark font-medium">Integração Homem-Máquina</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div
+                                class="flex-shrink-0 h-6 w-6 rounded-full bg-brand-blue/10 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-check text-brand-blue text-xs"></i>
+                            </div>
+                            <span class="ml-3 text-brand-dark font-medium">Arquitetura Green Tech</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flex justify-center items-center relative h-full min-h-[300px]">
+                    <div class="absolute w-64 h-64 bg-brand-blue/5 rounded-full blur-2xl"></div>
+
+                    <div
+                        class="relative z-10 p-10 border border-gray-100 bg-white/50 backdrop-blur-sm rounded-2xl shadow-xl">
+                        <div class="flex flex-col items-center text-center space-y-6">
+                            <div class="logo-concept mx-auto mb-4">
+                                <div class="square-blue shadow-[0_0_15px_rgba(72,168,226,0.2)]"></div>
+                                <div class="square-orange shadow-[0_0_15px_rgba(244,129,50,0.2)]"></div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-brand-dark">Denominador Comum</h4>
+                                <p class="text-sm text-brand-gray mt-2">Tecnologia (Azul) + Inovação Humana (Laranja).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-2">O Que Fazemos</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-dark">Engenharia de Software do Futuro</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="group bg-white p-8 rounded-xl border border-gray-100 hover:border-brand-orange/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl shadow-card">
+                    <div
+                        class="w-14 h-14 bg-brand-orange/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code-branch text-2xl text-brand-orange"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">Refatoração Profunda</h4>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        Modernização de sistemas legados para arquiteturas escaláveis e limpas.
+                    </p>
+                </div>
+
+                <div
+                    class="group bg-white p-8 rounded-xl border border-gray-100 hover:border-brand-blue/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl shadow-card">
+                    <div
+                        class="w-14 h-14 bg-brand-blue/10 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-brain text-2xl text-brand-blue"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">Integração de IA</h4>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        Agentes inteligentes que otimizam fluxos e aprendem com o uso.
+                    </p>
+                </div>
+
+                <div
+                    class="group bg-white p-8 rounded-xl border border-gray-100 hover:border-green-500/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl shadow-card">
+                    <div
+                        class="w-14 h-14 bg-green-50 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-2xl text-green-600"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">Desenvolvimento Green</h4>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        Código eficiente que consome menos energia e reduz a pegada de carbono.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-white pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div class="col-span-1 md:col-span-2">
+
+                    <div class="mb-4">
+
+                        <a href="#" class="text-2xl font-bold tracking-tighter block">
+                            <img src="integration.png" alt="IntegrationStudio's" class="w-12 h-12 inline-block">
+                            <span class="text-brand-blue">Integration</span><span
+                                class="text-brand-orange">Studio's</span>
+                        </a>
+
+                    </div>
+                    <p class="text-brand-gray text-sm max-w-sm mb-6">
+                        Sua parceira na transformação digital sustentável. Inovação profunda para problemas complexos.
+                    </p>
+
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com/company/integration-studios" target="_blank"
+                            class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-brand-dark hover:bg-brand-blue hover:text-white transition-colors">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-brand-dark hover:bg-brand-orange hover:text-white transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-brand-dark font-bold mb-4 uppercase text-sm tracking-wider">Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home"
+                                class="text-brand-gray hover:text-brand-orange text-sm transition-colors">Início</a>
+                        </li>
+                        <li><a href="#about"
+                                class="text-brand-gray hover:text-brand-orange text-sm transition-colors">Quem Somos</a>
+                        </li>
+                        <li><a href="#services"
+                                class="text-brand-gray hover:text-brand-orange text-sm transition-colors">Soluções</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-brand-dark font-bold mb-4 uppercase text-sm tracking-wider">Contato</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-brand-gray text-sm">
+                            <i class="fa-solid fa-envelope text-brand-orange w-6"></i>
+                            <a href="mailto:contato@integrationstudios.tech"
+                                class="hover:text-brand-dark transition-colors">contato@integrationstudios.tech</a>
+                        </li>
+                        <li class="flex items-center text-brand-gray text-sm">
+                            <i class="fa-solid fa-globe text-brand-blue w-6"></i>
+                            <a href="https://integrationstudios.tech" target="_blank"
+                                class="hover:text-brand-dark transition-colors">www.integrationstudios.tech</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-xs text-gray-500">
+                    &copy;
+                    <script>document.write(new Date().getFullYear())</script> IntegrationStudio's. Todos os direitos
+                    reservados.
+                </p>
+                <div class="mt-4 md:mt-0">
+                    <span class="text-xs text-gray-500">
+                        Design Clean & Green <i class="fa-solid fa-leaf text-green-500 ml-1"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const header = document.getElementById('header');
+
+        // Toggle Menu Mobile
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Fechar menu ao clicar
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Sombra suave na navbar ao rolar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+
+</html>
